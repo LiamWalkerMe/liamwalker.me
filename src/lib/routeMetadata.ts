@@ -1,4 +1,5 @@
 import { isPageUnderConstruction } from '../config/siteFlags'
+import { sportsMediaArticles } from '../data/sportsMediaArticles'
 
 export const siteMetadata = {
   author: 'Liam Walker',
@@ -107,6 +108,25 @@ const routeMetadata: Record<string, RouteMetadata> = {
     imagePath: '/assets/Zora2024/Promotional/Headshot.png',
     imageAlt: 'ZORA 2024 campaign artwork',
   },
+  '/sports-media': {
+    path: '/sports-media',
+    title: 'Sports and Media | Liam Walker',
+    description: 'A student project exploring the stories, coverage, and culture that shape how we experience sports.',
+    themeColor: '#11182b',
+    imagePath: '/assets/Hero/profile.png',
+    imageAlt: 'Sports and Media student project by Liam Walker',
+  },
+  ...Object.fromEntries(sportsMediaArticles.map((article) => {
+    const path = `/sports-media/${article.slug}`
+    return [path, {
+      path,
+      title: `${article.title} | Sports and Media`,
+      description: article.description,
+      themeColor: '#11182b',
+      imagePath: '/assets/Hero/profile.png',
+      imageAlt: `Sports and Media ${article.category.toLowerCase()} article by ${article.author}`,
+    } satisfies RouteMetadata]
+  })),
 }
 
 const notFoundMetadata: RouteMetadata = {

@@ -1,0 +1,148 @@
+.sm-article {
+  width: var(--sm-content-width);
+  margin: 0 auto;
+  padding: clamp(8px, 2vw, 24px) 0 var(--sm-page-bottom);
+}
+
+.sm-article-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 40px;
+  margin-bottom: clamp(12px, 2vw, 20px);
+  padding: 6px 14px;
+  border: 1px solid var(--sm-ink);
+  border-radius: 999px;
+  color: var(--sm-ink);
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sm-article-back:hover {
+  background: var(--sm-ink);
+  color: #fff;
+}
+
+.sm-article-header {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 680px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.sm-article-header h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5.2vw, 4.8rem);
+  line-height: .98;
+  text-wrap: balance;
+}
+
+.sm-article-header > p {
+  max-width: 560px;
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.4;
+}
+
+.sm-article-byline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--sm-divider);
+}
+
+.sm-article-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sm-article-author > div:last-child,
+.sm-article-meta {
+  display: grid;
+  gap: 4px;
+}
+
+.sm-article-author,
+.sm-article-meta {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sm-article-meta {
+  text-align: right;
+}
+
+.sm-article-byline span {
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.sm-article-byline small {
+  color: var(--sm-muted);
+  font-size: .9rem;
+  line-height: 1.3;
+}
+
+.sm-article-avatar {
+  display: grid;
+  place-items: center;
+  color: #79808e;
+  font-family: Abolition, sans-serif;
+  font-size: 1.35rem;
+}
+
+.sm-article-body {
+  display: grid;
+  gap: 1em;
+  max-width: 38rem;
+  margin-inline: auto;
+  color: #111;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.sm-article-body p {
+  margin: 0;
+}
+
+.sm-article-missing {
+  min-height: 50vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .sm-article-header {
+    margin-bottom: 40px;
+  }
+
+  .sm-article-byline {
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+
+  .sm-article-author {
+    gap: 8px;
+  }
+
+  .sm-article-avatar {
+    font-size: 1.05rem;
+  }
+
+  .sm-article-byline span {
+    font-size: .9rem;
+  }
+
+  .sm-article-byline small {
+    font-size: .78rem;
+  }
+}

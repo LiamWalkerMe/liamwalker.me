@@ -6,7 +6,7 @@ import { isPageUnderConstruction } from '../config/siteFlags'
 import { isArchivedPath } from '../config/archivedPages'
 import { applyRouteMetadataToDocument, getRouteMetadata, normalizePathname } from '../lib/routeMetadata'
 
-const viewAnimatedSelector = ['.fade-in', '.reveal', '.h1-1', '.h1-2', '.h1-3', '.spec-item', '.logo-video-credit', '.spin', '.grad-text'].join(', ')
+const viewAnimatedSelector = ['.fade-in', '.reveal', '.h1-1', '.h1-2', '.h1-3', '.spec-item', '.logo-video-credit', '.spin', '.grad-text', '.sm-card'].join(', ')
 const imageFadeSelector = 'img:not([data-lightbox-image]):not([data-skip-image-fade])'
 const initialBootMinDurationMs = 480
 const initialBootMaxDurationMs = 1800
@@ -75,6 +75,7 @@ export default function Layout({ children }: LayoutProps) {
   const hasUnderHeaderHero =
     pathname === '/' ||
     pathname === '/photography' ||
+    pathname === '/sports-media' ||
     (pathname === '/website' && !isPageUnderConstruction('website')) ||
     (pathname === '/miracosta' && !isPageUnderConstruction('miracosta'))
 
@@ -332,9 +333,9 @@ export default function Layout({ children }: LayoutProps) {
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        {!hideHeader && <Header key={pathname} />}
+        {!hideHeader && <Header key={`header:${pathname}`} />}
         <main
-          key={pathname}
+          key={`main:${pathname}`}
           id="main-content"
           ref={mainRef}
           className={`main page-fade ${hideHeader ? 'main--no-header' : ''} ${isHomePage ? 'main--home' : ''} ${
@@ -343,7 +344,7 @@ export default function Layout({ children }: LayoutProps) {
         >
           {children}
         </main>
-        {!hideFooter && <Footer key={pathname} />}
+        {!hideFooter && <Footer key={`footer:${pathname}`} />}
       </div>
       <div
         className={`boot-loader ${isInitialBootReady ? 'is-ready' : ''}`}
