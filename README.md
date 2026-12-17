@@ -37,7 +37,8 @@ in `vite.config.js`.
 
 The build writes an `index.html` for each route, including `dist/photography/index.html`.
 The legacy `/website` URL serves the This Website page and points its canonical link to `/thiswebsite`.
-Files in `public/` supply the custom domain and the missing-page response.
+The build also renders `404.html` with the shared header and footer.
+`Favicon.png` is served from the site root, and `public/CNAME` sets the custom domain.
 
 Run `npm run deploy` to rebuild and publish `dist/` to the `gh-pages` branch of
 `LiamWalkerMe/liamwalker.me`. This requires Git credentials with permission to push to that repository.

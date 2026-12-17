@@ -1,9 +1,9 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App';
-import { getRoute, prerenderPaths } from './routes';
+import { getRoute, notFoundPath, prerenderPaths } from './routes';
 
-export { prerenderPaths };
+export { notFoundPath, prerenderPaths };
 
 export function renderPage(pathname: string) {
   const { canonicalPath, title } = getRoute(pathname);

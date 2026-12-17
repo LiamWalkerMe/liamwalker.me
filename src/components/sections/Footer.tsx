@@ -19,12 +19,13 @@ Format of social/contact links:
 
 Placement props:
 - brand, homeHref: portfolio name and home link
+- brandColor: portfolio name color
 - archivedPages: entries with an id, label, and optional href
 - socials: social links
 
 */
 
-import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react';
 import DropDown from '../elements/DropDown';
 import styles from './Footer.module.css';
 
@@ -38,6 +39,7 @@ export type ArchivedPage = {
 // Footer props
 export type FooterProps = ComponentPropsWithoutRef<'footer'> & {
   brand?: ReactNode;
+  brandColor?: CSSProperties['color'];
   homeHref?: string;
   archivedPages?: readonly ArchivedPage[];
   socials?: ReactNode;
@@ -46,6 +48,7 @@ export type FooterProps = ComponentPropsWithoutRef<'footer'> & {
 // Footer component
 export default function Footer({
   brand = 'Liam’s Digital Portfolio',
+  brandColor,
   homeHref = '#home',
   archivedPages = [],
   socials,
@@ -61,7 +64,11 @@ export default function Footer({
       <div className={styles.content}>
         <div className={styles.brandGroup}>
           {/* Portfolio brand */}
-          <a className={styles.brand} href={homeHref}>
+          <a
+            className={styles.brand}
+            href={homeHref}
+            style={{ color: brandColor }}
+          >
             {brand}
           </a>
 

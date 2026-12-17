@@ -8,11 +8,23 @@ import ComingSoon from './components/sections/ComingSoon';
 import Socials from './pages/Socials';
 import ZoraCampaign from './pages/ZoraCampaign';
 import resumeUrl from './public/assets/LiamWalkerResume.pdf';
-import { getRoute } from './routes';
+import { getRoute, notFoundPath } from './routes';
 import { socialLinks } from './socialLinks';
 
 // Layout exclusions
 const pagesWithoutHeaderAndFooter: readonly ComponentType[] = [ZoraCampaign, Socials];
+
+// Brand colors
+const brandColorsByPage = new Map([
+  ['/', '#002142'],
+  ['/CalPoly', '#004022'],
+  ['/credentials', '#0D1B2A'],
+  ['/miracosta', '#1A3D6D'],
+  ['/photography', '#1B0A07'],
+  ['/stovesolutions', '#0F8277'],
+  ['/thiswebsite', '#3D30A1'],
+  [notFoundPath, '#002142'],
+]);
 
 // Header links
 const headerLinks: HeaderNavItem[] = [
@@ -94,12 +106,15 @@ function HomePreview() {
 export default function App({ pathname }: { pathname: string }) {
   const { Page = HomePreview, canonicalPath } = getRoute(pathname);
   const showHeaderAndFooter = !pagesWithoutHeaderAndFooter.includes(Page);
+  const isNotFound = canonicalPath === notFoundPath;
+  const brandColor = brandColorsByPage.get(canonicalPath);
 
   return (
     <>
       {showHeaderAndFooter && (
         <Header
-          overlay={true}
+          overlay={!isNotFound}
+          brandColor={brandColor}
           homeHref="/"
           links={headerLinks}
           activeHref={canonicalPath}
@@ -114,6 +129,8 @@ export default function App({ pathname }: { pathname: string }) {
       {showHeaderAndFooter && (
         <Footer
           id="footer"
+          brandColor={brandColor}
+          homeHref={isNotFound ? '/' : undefined}
           archivedPages={archivedPages}
           socials={socialButtons}
         />

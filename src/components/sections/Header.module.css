@@ -64,11 +64,6 @@
   text-decoration: none;
 }
 
-.navLink[aria-current='page'],
-.navGroup[data-active='true'] > .navLink {
-  color: #002142;
-}
-
 /* Group menu */
 .navGroup > .groupPanel {
   inset-inline-start: 50%;

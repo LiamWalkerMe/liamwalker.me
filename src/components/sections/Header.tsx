@@ -20,6 +20,7 @@ Logo details:
 
 Placement props:
 - brand: portfolio name or logo
+- brandColor: portfolio name color
 - homeHref: brand destination
 - links: navigation array
 - activeHref: current page or section
@@ -33,6 +34,7 @@ import {
   useRef,
   useState,
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   type ReactNode,
 } from 'react';
 import DropDown from '../elements/DropDown';
@@ -57,6 +59,7 @@ export type HeaderNavItem = HeaderNavLink | HeaderNavGroup;
 // Header props
 export type HeaderProps = ComponentPropsWithoutRef<'header'> & {
   brand?: ReactNode;
+  brandColor?: CSSProperties['color'];
   homeHref?: string;
   links?: readonly HeaderNavItem[];
   activeHref?: string;
@@ -67,6 +70,7 @@ export type HeaderProps = ComponentPropsWithoutRef<'header'> & {
 // Header component
 export default function Header({
   brand = 'Liam’s Digital Portfolio',
+  brandColor,
   homeHref = '#home',
   links = [],
   activeHref,
@@ -122,6 +126,7 @@ export default function Header({
         <a
           className={styles.brand}
           href={homeHref}
+          style={{ color: brandColor }}
           onClick={() => setMenuOpen(false)}
         >
           {brand}
@@ -158,10 +163,6 @@ export default function Header({
                     className={styles.navGroup}
                     triggerClassName={styles.navLink}
                     panelClassName={styles.groupPanel}
-                    data-active={
-                      item.links.some((link) => link.href === activeHref) ||
-                      undefined
-                    }
                   >
                     <ul
                       className={styles.groupMenu}

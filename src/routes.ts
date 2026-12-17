@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import CalPoly from './pages/CalPoly';
 import Credentials from './pages/Credentials';
 import MiraCosta from './pages/MiraCosta';
+import NotFound from './pages/NotFound';
 import Photography from './pages/Photography';
 import Socials from './pages/Socials';
 import StoveSolutions from './pages/StoveSolutions';
@@ -15,6 +16,8 @@ type PageRoute = {
 };
 
 const homeRoute: PageRoute = { title: 'Liam Walker | Digital Portfolio' };
+const notFoundRoute: PageRoute = { Page: NotFound, title: 'Page not found | Liam Walker' };
+export const notFoundPath = '/404.html';
 
 // Page routes
 const routes = new Map<string, PageRoute>([
@@ -32,7 +35,7 @@ const routes = new Map<string, PageRoute>([
 // Route aliases
 const aliases = new Map([['/website', '/thiswebsite']]);
 
-export const prerenderPaths = [...routes.keys(), ...aliases.keys()];
+export const prerenderPaths = [...routes.keys(), ...aliases.keys(), notFoundPath];
 
 export function normalizePathname(pathname: string) {
   return pathname.replace(/\/+$/, '') || '/';
@@ -43,5 +46,7 @@ export function getRoute(pathname: string) {
   const canonicalPath = aliases.get(normalizedPath) ?? normalizedPath;
   const route = routes.get(canonicalPath);
 
-  return route ? { ...route, canonicalPath } : { ...homeRoute, canonicalPath: '/' };
+  return route
+    ? { ...route, canonicalPath }
+    : { ...notFoundRoute, canonicalPath: notFoundPath };
 }

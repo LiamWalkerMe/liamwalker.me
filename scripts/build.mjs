@@ -1,4 +1,5 @@
 import {
+  copyFile,
   mkdir,
   mkdtemp,
   readFile,
@@ -6,7 +7,7 @@ import {
   rm,
   writeFile,
 } from 'node:fs/promises';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
@@ -25,6 +26,9 @@ function escapeMarkup(value) {
 function pageDocument(template, { pathname, title, canonicalUrl, html }) {
   const resourceLinks = html.match(/^(?:<link\b[^>]*\/>)+/)?.[0] ?? '';
   const body = html.slice(resourceLinks.length);
+  const metadata = canonicalUrl
+    ? `<link rel="canonical" href="${escapeMarkup(canonicalUrl)}" />`
+    : '<meta name="robots" content="noindex" />';
 
   return template
     .replace(
@@ -33,8 +37,7 @@ function pageDocument(template, { pathname, title, canonicalUrl, html }) {
     )
     .replace(
       '</head>',
-      () =>
-        `<link rel="canonical" href="${escapeMarkup(canonicalUrl)}" />${resourceLinks}\n  </head>`
+      () => `${metadata}${resourceLinks}\n  </head>`
     )
     .replace(
       rootMarker,
@@ -72,7 +75,7 @@ try {
     },
   });
 
-  const { prerenderPaths, renderPage } = await import(
+  const { notFoundPath, prerenderPaths, renderPage } = await import(
     pathToFileURL(join(serverDir, 'entry-server.mjs')).href
   );
   const [template, domain] = await Promise.all([
@@ -89,8 +92,10 @@ try {
 
   for (const pathname of prerenderPaths) {
     const { canonicalPath, title, html } = renderPage(pathname);
-    const canonicalUrl = new URL(canonicalPath, siteUrl).href;
-    const pageDir = join(clientDir, pathname.slice(1));
+    const isNotFound = pathname === notFoundPath;
+    const canonicalUrl = isNotFound ? undefined : new URL(canonicalPath, siteUrl).href;
+    const routeOutput = join(clientDir, pathname.slice(1));
+    const outputPath = isNotFound ? routeOutput : join(routeOutput, 'index.html');
     const document = pageDocument(template, {
       pathname,
       title,
@@ -98,12 +103,13 @@ try {
       html,
     });
 
-    canonicalUrls.add(canonicalUrl);
-    await mkdir(pageDir, { recursive: true });
-    await writeFile(join(pageDir, 'index.html'), document);
+    if (canonicalUrl) canonicalUrls.add(canonicalUrl);
+    await mkdir(dirname(outputPath), { recursive: true });
+    await writeFile(outputPath, document);
   }
 
   await Promise.all([
+    copyFile(join(root, 'Favicon.png'), join(clientDir, 'Favicon.png')),
     writeFile(join(clientDir, 'sitemap.xml'), sitemap(canonicalUrls)),
     writeFile(
       join(clientDir, 'robots.txt'),
