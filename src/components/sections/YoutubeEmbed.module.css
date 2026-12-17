@@ -1,0 +1,86 @@
+/* Section spacing */
+.section {
+  --section-padding-y: calc(clamp(3rem, 6.1vw, 5.5rem) * var(--layout-scale, 1))
+    calc(clamp(3rem, 7vw, 6.25rem) * var(--layout-scale, 1));
+  --section-max-width: 56.25rem;
+}
+
+/* Content layout */
+.content {
+  display: grid;
+  justify-items: center;
+  gap: calc(clamp(var(--space-lg), 2.1vw, 1.875rem) * var(--layout-scale, 1));
+}
+
+/* Title styling */
+.title {
+  max-width: 100%;
+  margin: 0;
+  color: var(--youtube-title-color, var(--color-text));
+  font-family: var(--font-title);
+  font-size: calc(clamp(1.5rem, 3.32vw, 3rem) * var(--layout-scale, 1));
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Video layout */
+.figure {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Rounded frame */
+.frame {
+  position: relative;
+  width: 100%;
+  min-height: 200px;
+  aspect-ratio: var(--youtube-aspect-ratio, 3 / 2);
+  overflow: hidden;
+  border-radius: clamp(1rem, 2.1vw, 1.875rem);
+  background: #000000;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 25%);
+}
+
+/* Video player */
+.player {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Unavailable video */
+.unavailable {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--space-lg);
+  color: #ffffff;
+  font-family: var(--font-body);
+  text-align: center;
+}
+
+/* Video caption */
+.caption {
+  margin-top: var(--space-md);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  text-align: center;
+}
+
+/* Watch link */
+.watchLink {
+  color: var(--youtube-title-color, var(--color-text));
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}

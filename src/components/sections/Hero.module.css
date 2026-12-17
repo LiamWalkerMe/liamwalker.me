@@ -1,0 +1,129 @@
+/* Hero background */
+.section {
+  --section-padding-y: calc(8rem * var(--layout-scale, 1))
+    calc(2rem * var(--layout-scale, 1));
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(44.75rem * var(--layout-scale, 1));
+  color: var(--hero-color, #002142);
+  background: linear-gradient(135deg, #cee7ff 0%, #3d77b2 100%);
+}
+
+/* Content layout */
+.content {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+/* Intro text */
+.eyebrow {
+  max-width: 100%;
+  margin: 0 0 0.625rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.38vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* Page title */
+.title {
+  --hero-title-size: clamp(2rem, 6.21vw, 5.625rem);
+  max-width: 100%;
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-title);
+  font-size: calc(var(--hero-title-size) * var(--layout-scale, 1));
+  font-weight: 800;
+  line-height: 1.05;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.largeTitle {
+  --hero-title-size: clamp(6rem, 10vw, 11rem);
+}
+
+/* Gradient text */
+.gradient {
+  background-image: var(--hero-title-gradient, var(--title-gradient));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Supporting text */
+.description {
+  max-width: 42rem;
+  margin-top: var(--space-md);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+/* Hero actions */
+.actions {
+  --button-color: #002142;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-top: 0.8125rem;
+  width: 100%;
+}
+
+.action {
+  gap: 0.5rem;
+  min-block-size: 2.125rem;
+  padding-inline: 0.875rem;
+}
+
+.outlinedAction {
+  min-inline-size: 0;
+}
+
+/* Action icons */
+.actionIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.actionIcon svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* Mobile spacing */
+@media (max-width: 40rem) {
+  .section {
+    --section-padding-y: calc(9rem * var(--layout-scale, 1))
+      calc(3rem * var(--layout-scale, 1));
+    min-height: calc(36rem * var(--layout-scale, 1));
+  }
+
+  .eyebrow {
+    max-width: 28rem;
+    line-height: 1.5;
+  }
+
+  .actions {
+    margin-top: var(--space-lg);
+  }
+
+  .action {
+    min-block-size: 2.75rem;
+  }
+}
+
+/* Contrast mode */
+@media (forced-colors: active) {
+  .gradient {
+    -webkit-text-fill-color: currentColor;
+    color: CanvasText;
+  }
+}

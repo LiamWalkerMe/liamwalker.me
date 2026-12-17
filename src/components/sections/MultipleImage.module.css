@@ -1,0 +1,117 @@
+/* Section theme */
+.section {
+  --section-max-width: 59.125rem;
+  --section-padding-y:
+    calc(clamp(3rem, 6.9vw, 6.25rem) * var(--layout-scale, 1))
+    calc(clamp(3rem, 8.65vw, 7.8125rem) * var(--layout-scale, 1));
+  color: var(--viewer-color, #002142);
+  background: #cbe4fb;
+}
+
+/* Content spacing */
+.content {
+  display: grid;
+  gap: calc(clamp(1.5rem, 3.25vw, 2.9375rem) * var(--layout-scale, 1));
+}
+
+/* Section title */
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: calc(clamp(1.75rem, 4.42vw, 4rem) * var(--layout-scale, 1));
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Viewer layout */
+.viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  align-items: start;
+  gap: calc(clamp(1.5rem, 4.83vw, 4.375rem) * var(--layout-scale, 1));
+}
+
+.figure {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Main image */
+.image {
+  --image-ratio: var(--viewer-ratio, auto);
+  --image-fit: var(--viewer-fit, contain);
+  --image-radius: clamp(0.875rem, 1.4vw, 1.25rem);
+  --image-shadow: 0 4px 16px rgb(0 0 0 / 24%);
+}
+
+/* Image caption */
+.caption {
+  margin-top: 1.25rem;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.66vw, 1.5rem);
+  line-height: 1.2;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* Thumbnail rail */
+.thumbnails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumbnail {
+  display: block;
+  width: clamp(4rem, 6.9vw, 6.25rem);
+  aspect-ratio: 1;
+  padding: clamp(0.5rem, 1vw, 0.875rem);
+  border: 1px solid rgb(0 33 66 / 48%);
+  border-radius: 0.625rem;
+  background: rgb(255 255 255 / 40%);
+  cursor: pointer;
+  transition: background-color 200ms ease-out, border-color 200ms ease-out;
+}
+
+.thumbnail img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: clamp(0.375rem, 0.7vw, 0.625rem);
+  object-fit: contain;
+}
+
+/* Selected thumbnail */
+.thumbnail[aria-pressed='true'] {
+  border-color: var(--viewer-color, #002142);
+  background: rgb(255 255 255 / 66%);
+}
+
+.thumbnail:hover {
+  background: rgb(255 255 255 / 80%);
+}
+
+/* Mobile layout */
+@media (max-width: 42rem) {
+  .viewer {
+    grid-auto-flow: row;
+    gap: 1.25rem;
+  }
+
+  .thumbnails {
+    flex-flow: row wrap;
+    justify-content: center;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .thumbnail {
+    transition: none;
+  }
+}

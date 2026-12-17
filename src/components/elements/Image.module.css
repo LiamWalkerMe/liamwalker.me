@@ -1,0 +1,207 @@
+/* Image layout */
+.element {
+  --image-expand-background: rgb(255 255 255 / 50%);
+  --image-expand-color: #002142;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Image corners */
+.frame,
+.fullImage {
+  border-radius: var(--image-radius, clamp(1rem, 2.1vw, 1.875rem));
+}
+
+/* Image frame */
+.frame {
+  overflow: hidden;
+  background: #c2cbd2;
+  box-shadow: var(--image-shadow, 0 4px 20px rgb(0 0 0 / 25%));
+}
+
+.frame,
+.image,
+.previewTrigger {
+  display: block;
+  height: var(--image-height, auto);
+}
+
+.image {
+  width: 100%;
+  max-height: var(--image-max-height, none);
+  aspect-ratio: var(--image-ratio, auto);
+  object-fit: var(--image-fit, cover);
+  object-position: var(--image-position, center);
+}
+
+/* Natural sizing */
+.naturalSize {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.naturalSize .image {
+  width: auto;
+}
+
+.previewTrigger {
+  cursor: zoom-in;
+}
+
+button.previewTrigger {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.previewTrigger:focus-visible {
+  position: relative;
+  outline-offset: -0.25rem;
+}
+
+/* Image lift */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .frame {
+    transition: translate 180ms ease-out;
+  }
+
+  .element:hover > .frame {
+    translate: 0 -0.25rem;
+  }
+}
+
+/* Viewer controls */
+.element .expand,
+.viewer .close {
+  inline-size: 2.75rem;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: 0;
+}
+
+.expand svg,
+.close svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.expand {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+}
+
+/* Expand badge */
+.expandBadge {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--image-expand-background);
+  color: var(--image-expand-color);
+  pointer-events: none;
+}
+
+/* Hover reveal */
+@media (hover: hover) {
+  .expand {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .element:hover .expand,
+  .expand:focus-visible,
+  .previewTrigger:focus-visible .expand {
+    opacity: 1;
+  }
+
+  .element:hover > button.expand,
+  button.expand:focus-visible {
+    pointer-events: auto;
+  }
+}
+
+/* Fullscreen viewer */
+.viewer {
+  --viewer-inset: clamp(0.75rem, 2.5vw, 2rem);
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--viewer-inset);
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.viewer[open] {
+  display: grid;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.viewer::backdrop {
+  background: transparent;
+}
+
+.viewer[open]::backdrop {
+  background: rgb(0 0 0 / 94%);
+}
+
+/* Viewer fade */
+@media (prefers-reduced-motion: no-preference) {
+  .viewer {
+    transition: opacity 180ms ease, display 180ms allow-discrete, overlay 180ms allow-discrete;
+  }
+
+  .viewer::backdrop {
+    transition: background-color 180ms ease, display 180ms allow-discrete, overlay 180ms allow-discrete;
+  }
+
+  @starting-style {
+    .viewer[open] {
+      opacity: 0;
+    }
+
+    .viewer[open]::backdrop {
+      background: transparent;
+    }
+  }
+}
+
+:global(html):has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--viewer-inset);
+  inset-inline-end: var(--viewer-inset);
+}
+
+.viewer .close:focus-visible {
+  outline-color: #ffffff;
+}
+
+.fullImage {
+  place-self: center;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}

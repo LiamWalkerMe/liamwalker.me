@@ -1,0 +1,50 @@
+/* Section layout */
+.section {
+  --section-title-shadow: none;
+  width: 100%;
+  min-width: 0;
+
+  /* Responsive spacing */
+  padding-block: var(
+    --section-padding-y,
+    calc(
+      clamp(var(--space-2xl), 8vw, var(--space-3xl)) * var(--layout-scale, 1)
+    )
+  );
+  padding-inline: var(
+    --section-padding-x,
+    clamp(var(--space-md), 4vw, var(--space-3xl))
+  );
+
+  /* Page colors */
+  color: var(--color-text);
+  background: var(--color-background);
+
+  /* Text alignment */
+  text-align: left;
+}
+
+/* Title shadow */
+.section[data-title-shadow] {
+  --section-title-shadow: drop-shadow(0 0.25rem 0.25rem rgb(0 0 0 / 25%));
+}
+
+.content :where(h1, h2) {
+  filter: var(--section-title-shadow);
+}
+
+/* Content width */
+.content {
+  display: flow-root;
+  width: 100%;
+  min-width: 0;
+  max-width: calc(var(--section-max-width, 75rem) * var(--layout-scale, 1));
+
+  /* Centered content */
+  margin-inline: auto;
+}
+
+/* Full width */
+.fullWidth {
+  max-width: none;
+}

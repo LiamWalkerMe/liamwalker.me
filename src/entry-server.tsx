@@ -1,14 +1,20 @@
-import { renderToString } from 'react-dom/server'
-import { StaticRouter } from 'react-router'
-import App from './App'
-import { getPrerenderRoutes, getRouteMetadata } from './lib/routeMetadata'
+import { StrictMode } from 'react';
+import { renderToString } from 'react-dom/server';
+import App from './App';
+import { getRoute, prerenderPaths } from './routes';
 
-export async function render(url: string) {
-  return renderToString(
-    <StaticRouter location={url}>
-      <App />
-    </StaticRouter>
-  )
+export { prerenderPaths };
+
+export function renderPage(pathname: string) {
+  const { canonicalPath, title } = getRoute(pathname);
+
+  return {
+    canonicalPath,
+    title,
+    html: renderToString(
+      <StrictMode>
+        <App pathname={pathname} />
+      </StrictMode>
+    ),
+  };
 }
-
-export { getPrerenderRoutes, getRouteMetadata }

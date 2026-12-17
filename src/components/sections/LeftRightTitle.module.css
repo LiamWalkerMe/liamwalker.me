@@ -1,0 +1,106 @@
+/* Banner layout */
+.section {
+  --section-max-width: 78.0625rem;
+  --section-padding-x: clamp(1rem, 6.9vw, 6.25rem);
+  --section-padding-y: calc(
+    clamp(2.5rem, 6vw, 6.25rem) * var(--layout-scale, 1)
+  );
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: calc(clamp(15rem, 31.25vw, 28.5rem) * var(--layout-scale, 1));
+  overflow: clip;
+  color: var(--banner-color, #ffffff);
+  background: #002142;
+}
+
+/* Background image */
+.section .backdrop {
+  --image-height: 100%;
+  --image-radius: 0;
+  --image-shadow: none;
+  --image-position: var(--banner-position, center);
+  position: absolute;
+  inset: 0 0 -0.25rem;
+}
+
+/* Image tint */
+.backdrop::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--banner-tint, #002142);
+  opacity: var(--banner-opacity, 0);
+  pointer-events: none;
+  content: '';
+}
+
+/* Banner copy */
+.title,
+.description {
+  position: relative;
+  z-index: 1;
+}
+
+/* Section title */
+.title {
+  display: inline-block;
+  max-inline-size: var(--banner-title-width, 100%);
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: calc(clamp(2rem, 4.42vw, 4rem) * var(--layout-scale, 1));
+  font-weight: 900;
+  line-height: 1.125;
+  overflow-wrap: anywhere;
+}
+
+/* Paired content */
+.withDescription {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.withDescription.reversed {
+  flex-direction: row-reverse;
+}
+
+.withDescription .title {
+  min-inline-size: 0;
+}
+
+/* Body text */
+.description {
+  flex: 1 1 0;
+  min-inline-size: min(10rem, 28%);
+  max-inline-size: 42rem;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile stacking */
+@media (max-width: 42rem) {
+  .withDescription,
+  .withDescription.reversed {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .withDescription.reversed {
+    align-items: flex-end;
+  }
+
+  .description {
+    flex: auto;
+    min-inline-size: 0;
+    text-align: inherit;
+  }
+}

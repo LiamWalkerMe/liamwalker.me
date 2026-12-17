@@ -1,121 +1,45 @@
-# liamwalker.me
+# Your Vite + React + TypeScript starting point
 
-A digital portfolio built to feel less like a static resume and more like a small personal museum: software projects, robotics seasons, photography collections, school milestones, and the story behind the work.
+## Run it
 
-The site is designed, written, and maintained as a living archive. Some pages are polished case studies, some are visual galleries, and some are intentionally personal snapshots of the path from MiraCosta to Cal Poly SLO.
+1. Install Node.js if you don't already have it.
+2. In this folder, run `npm install` once.
+3. Run `npm run dev` and open the local URL Vite prints.
 
-## What Is Inside
+## Where to build
 
-- **Home:** a fast landing page with featured pathways into education, photography, robotics, and projects.
-- **MiraCosta:** transfer story, graduation memories, associate degrees, coursework, and campus involvement.
-- **Photography:** editable travel collections powered by a JSON content file and generated optimized images.
-- **Stove Solutions:** an engineering design project case study.
-- **FIRST Robotics:** archived season pages for robot development, competitions, media, and awards.
-- **This Website:** a meta case study about the portfolio itself.
-- **Socials:** a focused link hub.
+- `src/App.tsx` — overall site layout. It places the header, main content, and
+  footer in order.
+- `src/components/Header.tsx` — build your reusable header and navigation.
+- `src/components/Footer.tsx` — build your reusable footer.
+- `src/components/Section.tsx` — shared section layout with typed props.
+- `src/components/elements/` — reusable controls and small UI components.
+- `src/components/sections/` — larger content sections composed from elements.
+- `src/pages/` — page components. Register page paths and document titles in `src/routes.ts`.
+- `src/styles/global.css` — site-wide styles. Add component-specific CSS next to
+  its component, or organize more styles under `src/styles/`.
+- `src/main.tsx` — browser entry point for the prerendered pages and local development.
+- `index.html` — document title and browser metadata.
 
-## Built With
+Use `.tsx` for React components and `.ts` for utilities, data, and shared types.
+The page, element, and section placeholder files are ready for implementation.
 
-- **React 19** for the interface.
-- **TypeScript** for safer page and component work.
-- **Vite** for development and production builds.
-- **React Router** for routing.
-- **Sharp** for generated responsive and optimized image assets.
-- **GitHub Pages** for deployment.
+## Check and build
 
-## Getting Started
+- `npm run typecheck` — check TypeScript without generating files.
+- `npm run build` — check TypeScript and generate the HTML, scripts, and styles in `dist/`.
+- `npm run preview` — preview the production build locally.
 
-```bash
-npm install
-npm run dev
-```
+TypeScript is configured in `tsconfig.json`. The Vite tooling configuration stays
+in `vite.config.js`.
 
-The dev command automatically regenerates responsive images first, then starts Vite.
+## GitHub Pages
 
-## Useful Scripts
+The build writes an `index.html` for each route, including `dist/photography/index.html`.
+The legacy `/website` URL serves the This Website page and points its canonical link to `/thiswebsite`.
+Files in `public/` supply the custom domain and the missing-page response.
 
-```bash
-npm run dev
-```
-
-Start the local development server.
-
-```bash
-npm run images:generate
-```
-
-Regenerate responsive images and photography thumbnails.
-
-```bash
-npm run build
-```
-
-Clean, type-check, build the client, build SSR output, and prerender static pages.
-
-```bash
-npm run lint
-```
-
-Run ESLint across the repo.
-
-```bash
-npm run deploy
-```
-
-Deploy the built site to GitHub Pages.
-
-## Editing Photography Collections
-
-Photography content is intentionally easy to update without digging through page code.
-
-Edit:
-
-```text
-src/data/photography.collections.json
-```
-
-Use the editing guide here:
-
-```text
-src/data/PHOTOGRAPHY_EDITING.md
-```
-
-Add images under:
-
-```text
-public/assets/Photography/
-```
-
-Then run:
-
-```bash
-npm run images:generate
-```
-
-The generator creates lightweight WebP assets for fast gallery loading while keeping original images available for full-screen viewing.
-
-## Project Shape
-
-```text
-src/
-  components/      Shared UI pieces
-  config/          Site flags and archive config
-  data/            Editable structured content
-  generated/       Generated image manifests
-  lib/             Metadata, image helpers, and utilities
-  pages/           Route-level pages
-  styles/          Global and page-specific CSS
-
-public/assets/     Source images, fonts, videos, and generated static assets
-scripts/           Build and image generation utilities
-```
-
-## Design Notes
-
-The site leans into expressive page-specific design instead of one generic template. Each section gets its own visual rhythm: polished portfolio panels, cinematic photography rails, archived robotics pages, and warmer personal storytelling for education.
-
-Performance matters too. Large photography originals are preserved, but the page experience is built around generated display assets so scrolling stays smooth.
-
-## Live Site
-
-[liamwalker.me](https://liamwalker.me)
+Run `npm run deploy` to rebuild and publish `dist/` to the `gh-pages` branch of
+`LiamWalkerMe/liamwalker.me`. This requires Git credentials with permission to push to that repository.
+In GitHub's Pages settings, use the `gh-pages` branch and `/(root)` folder as the publishing source.
+The custom domain is `liamwalker.me`.

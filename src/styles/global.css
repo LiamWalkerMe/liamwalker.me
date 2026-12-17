@@ -1,0 +1,219 @@
+/* Font files */
+@font-face {
+  font-family: 'Unbounded';
+  src: url('../public/assets/fonts/Unbounded/Unbounded-VariableFont_wght.ttf') format('truetype');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('../public/assets/fonts/Figtree/Figtree-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('../public/assets/fonts/Figtree/Figtree-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Abolition';
+  src: url('../public/assets/fonts/Abolition/Abolition-Sharp.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Abolition';
+  src: url('../public/assets/fonts/Abolition/Abolition-Sharp-Italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Abolition Soft';
+  src: url('../public/assets/fonts/Abolition/Abolition-Soft.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Abolition Soft';
+  src: url('../public/assets/fonts/Abolition/Abolition-Soft-Italics.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Birthstone';
+  src: url('../public/assets/fonts/Birthstone/Birthstone-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Black Ops One';
+  src: url('../public/assets/fonts/BlackOps/BlackOpsOne-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../public/assets/fonts/Fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../public/assets/fonts/Fraunces/Fraunces-Italic-VariableFont_SOFT,WONK,opsz,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ITC Avant Garde Gothic Pro';
+  src: url('../public/assets/fonts/ITCAvantGardeGothicPro/ITCAvantGardeGothicPro-Black.otf') format('opentype');
+  font-weight: 700;
+  font-style: oblique;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Notable';
+  src: url('../public/assets/fonts/Notable/Notable-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Site variables */
+:root {
+  --font-body: 'Figtree', 'Inter', sans-serif;
+  --font-title: 'Unbounded', sans-serif;
+  --font-size-body: 1rem;
+  --line-height-body: 1.5;
+  --h1-size: clamp(2.25rem, 5vw, 4rem);
+  --title-gradient: linear-gradient(135deg, #3D77B2 0%, #002142 100%);
+
+  --color-text: #1a1a1a;
+  --color-background: #ffffff;
+  --color-focus: #002142;
+
+  --layout-scale: 0.9;
+  --space-xs: 0.25rem;
+  --space-sm: 1rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --section-gap: var(--space-sm);
+}
+
+/* Page defaults */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+/* Section spacing */
+#root,
+#root > main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+/* Heading styles */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-title);
+  margin-top: 0;
+}
+
+h1 {
+  font-size: calc(var(--h1-size) * var(--layout-scale));
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: calc(2.25rem * var(--layout-scale));
+  line-height: 1.2;
+}
+
+/* Form controls */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Responsive media */
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: var(--space-xs);
+}
+
+/* Text utilities */
+.text-gradient {
+  background-image: var(--title-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-semibold {
+  font-weight: 600;
+}

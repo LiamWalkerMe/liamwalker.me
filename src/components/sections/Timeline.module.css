@@ -1,0 +1,237 @@
+/* Section theme */
+.section {
+  --section-max-width: 56rem;
+  --timeline-padding: calc(clamp(7rem, 5svh, 3.5rem) * var(--layout-scale, 1));
+  --section-padding-y: var(--timeline-padding);
+  color: var(--timeline-color, #002142);
+  background: linear-gradient(
+    105deg,
+    #ffffff,
+    var(--timeline-gradient, #cbe4fb)
+  );
+}
+
+/* Content inset */
+.content {
+  --timeline-inset: clamp(0rem, 3vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+/* Section title */
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: calc(clamp(1.75rem, 3.5vw, 3.25rem) * var(--layout-scale, 1));
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Control layout */
+.controls {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 8vw, 6rem);
+  padding-inline: max(0rem, calc(var(--timeline-inset) - 0.625rem))
+    max(0rem, calc(var(--timeline-inset) - 0.125rem));
+}
+
+.title + .controls,
+.title + .detail {
+  margin-block-start: clamp(0.75rem, 1.8svh, 1.25rem);
+}
+
+/* Timeline rail */
+.controls::before {
+  position: absolute;
+  inset-inline: max(1.375rem, calc(var(--timeline-inset) + 0.75rem)) 0;
+  inset-block-start: 50%;
+  height: 0.375rem;
+  transform: translateY(-50%);
+  background-color: currentColor;
+  pointer-events: none;
+  content: '';
+}
+
+/* Milestone list */
+.milestones {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+/* Control buttons */
+.milestone,
+.arrow {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.milestone:focus-visible,
+.arrow:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -0.125rem;
+}
+
+/* Milestone dot */
+.milestone::before {
+  width: 1.5625rem;
+  height: 1.5625rem;
+  border-radius: 50%;
+  background-color: currentColor;
+  transform: scale(0.6);
+  transition: transform 200ms ease-out;
+  content: '';
+}
+
+.milestone[aria-pressed='true']::before {
+  transform: scale(1);
+}
+
+/* Arrow group */
+.arrows {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.arrow {
+  position: relative;
+}
+
+.arrow::before,
+.arrow svg {
+  grid-area: 1 / 1;
+}
+
+.arrow::before {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #cbe4fb;
+  content: '';
+}
+
+.arrow:hover:not([aria-disabled='true'])::before {
+  background: #b7d8f6;
+}
+
+.arrow[aria-disabled='true'] {
+  cursor: default;
+}
+
+.arrow[aria-disabled='true'] svg {
+  opacity: 0.45;
+}
+
+.arrow svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.previous svg {
+  transform: rotate(180deg);
+}
+
+/* Milestone content */
+.detail {
+  margin-inline: var(--timeline-inset);
+}
+
+.controls + .detail {
+  margin-block-start: clamp(0.875rem, 2.25svh, 1.5rem);
+}
+
+/* Milestone image */
+.image {
+  --image-max-height: clamp(
+    6rem,
+    min(44svh, calc(100svh - 18rem - 2 * var(--timeline-padding))),
+    25rem
+  );
+  --image-ratio: var(--timeline-ratio, auto);
+  --image-fit: var(--timeline-fit, contain);
+}
+
+/* Entry typography */
+.copy {
+  margin-block-start: clamp(0.75rem, 1.8svh, 1.25rem);
+}
+
+.date {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.itemTitle {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(1.25rem, 2vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.description {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.4;
+}
+
+.link {
+  margin-block-start: 0.75rem;
+}
+
+/* Mobile layout */
+@media (max-width: 40rem) {
+  .section {
+    --timeline-padding: calc(
+      clamp(1.25rem, 4svh, 2.25rem) * var(--layout-scale, 1)
+    );
+  }
+
+  .content {
+    --timeline-inset: 0rem;
+  }
+
+  .controls {
+    gap: 1rem;
+  }
+
+  .controls::before {
+    height: 0.25rem;
+  }
+
+  .image {
+    --image-max-height: clamp(
+      6rem,
+      calc(100svh - 24.75rem - 2 * var(--timeline-padding)),
+      18rem
+    );
+  }
+
+  .description {
+    line-height: 1.5;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .milestone::before {
+    transition: none;
+  }
+}

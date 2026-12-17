@@ -1,0 +1,46 @@
+/* Section theme */
+.section {
+  --section-padding-y: calc(clamp(3rem, 6.1vw, 5.5rem) * var(--layout-scale, 1))
+    calc(clamp(3rem, 7vw, 6.25rem) * var(--layout-scale, 1));
+  --section-max-width: 56.25rem;
+  color: var(--single-image-color, #ffffff);
+  background: radial-gradient(ellipse at center, #8aa9c7 0%, #3d77b2 100%);
+}
+
+/* Content layout */
+.content {
+  display: grid;
+  justify-items: center;
+  gap: calc(clamp(var(--space-lg), 2.1vw, 1.875rem) * var(--layout-scale, 1));
+  text-align: center;
+}
+
+/* Section title */
+.title {
+  max-width: 100%;
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-title);
+  font-size: calc(clamp(1.5rem, 3.32vw, 3rem) * var(--layout-scale, 1));
+  font-weight: 900;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Image layout */
+.figure {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Image caption */
+.caption {
+  max-width: 42rem;
+  margin: var(--space-md) auto 0;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  overflow-wrap: anywhere;
+}

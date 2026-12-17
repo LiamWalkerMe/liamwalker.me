@@ -1,0 +1,274 @@
+/* Section theme */
+.section {
+  --story-gutter: clamp(1rem, min(4vw, 5svh), 3.5rem);
+  --section-max-width: 88rem;
+  --section-padding-x: var(--story-gutter);
+  --section-padding-y: 0px;
+  color: var(--story-color, #002142);
+  background: radial-gradient(
+    ellipse 70% 140% at 60% 45%,
+    #cee7ff,
+    #7db4e6 90%
+  );
+}
+
+/* Story layout */
+.content {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+
+.story {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Scroll distance */
+.track {
+  grid-area: 1 / 1;
+  height: calc(var(--story-steps) * 100vh);
+  height: calc(var(--story-steps) * 100svh);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Sticky stage */
+.stage {
+  position: sticky;
+  top: 0;
+  grid-area: 1 / 1;
+  align-self: start;
+  display: grid;
+  align-content: center;
+  gap: calc(clamp(1.25rem, 4.75svh, 3.25rem) * var(--layout-scale, 1));
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: var(--story-gutter);
+}
+
+/* Section title */
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: min(
+    calc(clamp(1.625rem, 4.42vw, 4rem) * var(--layout-scale, 1)),
+    max(1rem, 6.25cqi)
+  );
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.emptyTitle {
+  padding-block: var(--story-gutter);
+}
+
+/* Single line */
+.title,
+.stepLabel,
+.flowTitle {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Scene columns */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+
+/* Image card */
+.scenes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.figure {
+  place-self: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(0.875rem, 1.65vw, 1.5rem);
+  border-radius: clamp(1rem, 2.07vw, 1.875rem);
+  background: rgb(255 255 255 / 38%);
+}
+
+/* Scene fade */
+.scenes .figure {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 320ms ease,
+    visibility 0s linear 320ms;
+}
+
+.scenes .figure[data-active='true'] {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.story[data-fade='false'] .scenes .figure,
+.story[data-fade='false'] .thumbnail,
+.story[data-fade='false'] .stepLabel {
+  transition: none;
+}
+
+/* Story image */
+.image {
+  --image-ratio: var(--story-ratio, auto);
+}
+
+.scenes .image {
+  --image-max-height: min(52svh, 28rem);
+}
+
+/* Image caption */
+.caption {
+  contain: inline-size;
+  margin-top: 0.625rem;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.38vw, 1.25rem);
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* Scene list */
+.steps,
+.flowList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.25rem, 0.9svh, 0.625rem);
+}
+
+.step {
+  --step-font-size: clamp(1.25rem, 3vw, 2.75rem);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 3.125rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  color: inherit;
+  background: transparent;
+  font-family: var(--font-title);
+  font-size: min(var(--step-font-size), max(1rem, 8.4cqi));
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: right;
+  cursor: pointer;
+}
+
+.stepLabel {
+  min-width: 0;
+  opacity: 0.62;
+  font-size: 0.875em;
+  transition: opacity 320ms ease;
+}
+
+.step[aria-current='step'] .stepLabel {
+  opacity: 1;
+  font-size: 1em;
+}
+
+.step:hover:not([aria-current='step']) .stepLabel {
+  opacity: 0.78;
+}
+
+/* Active thumbnail */
+.thumbnail {
+  flex: none;
+  width: clamp(1.875rem, 3.45vw, 3.125rem);
+  aspect-ratio: 1;
+  opacity: 0;
+  object-fit: contain;
+  transition: opacity 320ms ease;
+}
+
+.step[aria-current='step'] .thumbnail {
+  opacity: 1;
+}
+
+/* Reading layout */
+.story[data-in-flow='true'] .stage,
+.story[data-in-flow='true'] .track {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.flow {
+  padding-block: var(--story-gutter);
+}
+
+.flowScene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: var(--story-gutter);
+}
+
+.flowScene .figure {
+  max-width: min(100%, 36rem);
+}
+
+.flowTitle {
+  max-inline-size: 100%;
+  margin: 0;
+  font-size: min(clamp(1.25rem, 3.32vw, 3rem), max(1rem, 6.25cqi));
+}
+
+/* Mobile layout */
+@media (max-width: 42rem) {
+  .stage {
+    gap: 1.25rem;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .scenes .image {
+    --image-max-height: 34svh;
+  }
+
+  .steps {
+    gap: 0.25rem;
+  }
+
+  .step {
+    --step-font-size: clamp(1.125rem, 5vw, 1.5rem);
+    min-height: 2.75rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .scenes .figure,
+  .thumbnail,
+  .stepLabel {
+    transition: none;
+  }
+}

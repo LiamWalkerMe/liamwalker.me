@@ -1,0 +1,47 @@
+/* Section theme */
+.section {
+  --section-padding-y: calc(clamp(3rem, 7vw, 6.25rem) * var(--layout-scale, 1));
+  color: var(--coming-soon-color, #ffffff);
+  background: #002142;
+}
+
+/* Content layout */
+.content {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+/* Accent line */
+.title::before {
+  content: '';
+  display: block;
+  width: 3.125rem;
+  height: 3px;
+  margin-inline: auto;
+  margin-bottom: 0.75rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+/* Section title */
+.title {
+  max-width: 100%;
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-title);
+  font-size: calc(clamp(1.75rem, 4.42vw, 4rem) * var(--layout-scale, 1));
+  font-weight: 700;
+  line-height: 1.125;
+  overflow-wrap: anywhere;
+}
+
+/* Optional message */
+.message {
+  max-width: 42rem;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  overflow-wrap: anywhere;
+}

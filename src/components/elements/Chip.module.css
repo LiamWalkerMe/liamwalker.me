@@ -1,0 +1,42 @@
+/* Chip base */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 3.375rem;
+  max-inline-size: 100%;
+  min-block-size: 1.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  color: var(--chip-font-color, #1a1a1a);
+  background-color: rgb(from var(--chip-color, #ffffff) r g b / 40%);
+  font-family: var(--font-body, 'Figtree', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+/* Linked chips */
+.link {
+  cursor: pointer;
+  text-underline-offset: 0.15em;
+}
+
+/* Pointer feedback */
+@media (hover: hover) {
+  .link:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Keyboard focus */
+.link:focus-visible {
+  outline: 2px solid var(--color-focus, #002142);
+  outline-offset: 3px;
+}

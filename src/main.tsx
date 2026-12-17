@@ -1,31 +1,24 @@
-import { StrictMode } from 'react'
-import { createRoot, hydrateRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
-import './index.css'
-import App from './App.tsx'
-import { normalizePathname } from './lib/routeMetadata'
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import App from './App';
+import { normalizePathname } from './routes';
+import './styles/global.css';
 
-const rootElement = document.getElementById('root')
+const rootElement = document.getElementById('root');
 
 if (!rootElement) {
-  throw new Error('Root element not found.')
+  throw new Error('Root element "#root" was not found.');
 }
 
-const currentPathname = normalizePathname(window.location.pathname)
-const prerenderedPathname = normalizePathname(rootElement.dataset.prerenderedPath ?? '')
-const shouldHydrate = rootElement.hasChildNodes() && prerenderedPathname === currentPathname
-
+const pathname = normalizePathname(window.location.pathname);
 const app = (
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <App pathname={pathname} />
   </StrictMode>
-)
+);
 
-if (shouldHydrate) {
-  hydrateRoot(rootElement, app)
+if (rootElement.dataset.prerenderedPath === pathname && rootElement.hasChildNodes()) {
+  hydrateRoot(rootElement, app);
 } else {
-  rootElement.replaceChildren()
-  createRoot(rootElement).render(app)
+  createRoot(rootElement).render(app);
 }
