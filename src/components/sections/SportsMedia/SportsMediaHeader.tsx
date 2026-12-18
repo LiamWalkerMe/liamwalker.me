@@ -6,12 +6,12 @@ export default function SportsMediaHeader({
   basePath?: string;
 }) {
   return (
-    <header className={styles.header}>
+    <header id="top" className={styles.header}>
       <a href={basePath || '#sports-media'} className={styles.brand}>
         Sports and Media
       </a>
       <nav aria-label="Sports and Media" className={styles.navigation}>
-        <a href="/">Home</a>
+        <a href={basePath + '#top'}>Home</a>
         <a href={basePath + '#authors'}>Authors</a>
         <a href={basePath + '#data'}>Data</a>
       </nav>

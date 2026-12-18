@@ -15,6 +15,7 @@ import { socialLinks } from './socialLinks';
 type PageRoute = {
   Page?: ComponentType;
   title: string;
+  faviconHref?: string;
 };
 
 const homeRoute: PageRoute = { title: 'Liam Walker | Digital Portfolio' };
@@ -37,7 +38,11 @@ const routes = new Map<string, PageRoute>([
   [socialLinks.socials, { Page: Socials, title: 'Socials | Liam Walker' }],
   [
     '/sports-media',
-    { Page: SportsMedia, title: 'Sports & Media | Liam Walker' },
+    {
+      Page: SportsMedia,
+      title: 'Sports & Media | Final Project',
+      faviconHref: '/sports-media-favicon.png',
+    },
   ],
   ...sportsArticleRoutes,
   [

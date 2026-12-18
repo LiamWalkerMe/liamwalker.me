@@ -6,11 +6,12 @@ import { getRoute, notFoundPath, prerenderPaths } from './routes';
 export { notFoundPath, prerenderPaths };
 
 export function renderPage(pathname: string) {
-  const { canonicalPath, title } = getRoute(pathname);
+  const { canonicalPath, title, faviconHref } = getRoute(pathname);
 
   return {
     canonicalPath,
     title,
+    faviconHref,
     html: renderToString(
       <StrictMode>
         <App pathname={pathname} />

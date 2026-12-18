@@ -23,7 +23,10 @@ function escapeMarkup(value) {
     .replaceAll('"', '&quot;');
 }
 
-function pageDocument(template, { pathname, title, canonicalUrl, html }) {
+function pageDocument(
+  template,
+  { pathname, title, canonicalUrl, faviconHref, html }
+) {
   const resourceLinks = html.match(/^(?:<link\b[^>]*\/>)+/)?.[0] ?? '';
   const body = html.slice(resourceLinks.length);
   const metadata = canonicalUrl
@@ -34,6 +37,10 @@ function pageDocument(template, { pathname, title, canonicalUrl, html }) {
     .replace(
       /<title>.*?<\/title>/s,
       () => `<title>${escapeMarkup(title)}</title>`
+    )
+    .replace(
+      'href="/Favicon.png"',
+      () => `href="${escapeMarkup(faviconHref ?? '/Favicon.png')}"`
     )
     .replace(
       '</head>',
@@ -91,7 +98,7 @@ try {
   const canonicalUrls = new Set();
 
   for (const pathname of prerenderPaths) {
-    const { canonicalPath, title, html } = renderPage(pathname);
+    const { canonicalPath, title, faviconHref, html } = renderPage(pathname);
     const isNotFound = pathname === notFoundPath;
     const canonicalUrl = isNotFound ? undefined : new URL(canonicalPath, siteUrl).href;
     const routeOutput = join(clientDir, pathname.slice(1));
@@ -100,6 +107,7 @@ try {
       pathname,
       title,
       canonicalUrl,
+      faviconHref,
       html,
     });
 
