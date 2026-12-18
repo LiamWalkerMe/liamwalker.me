@@ -2,7 +2,7 @@ import beckyThumbnail from '../../../public/assets/images/SportsMedia/Articles/B
 import womenWrestling from '../../../public/assets/images/SportsMedia/Articles/WWEwomen.jpeg';
 import womenWrestling2 from '../../../public/assets/images/SportsMedia/Articles/WWEwomen2.jpg';
 import SportsArticle, { type SportsArticleContent } from './SportsArticle';
-import { sportsAuthors } from './sportsMediaData';
+import { projectDataUrl, sportsAuthors } from './sportsMediaData';
 
 const articles = [
   {
@@ -29,6 +29,7 @@ const articles = [
         type: 'image',
         src: beckyThumbnail,
         alt: 'Becky Lynch holding a barbed-wire bat outside the ring in the NXT No Mercy match thumbnail.',
+        sourceUrl: 'https://www.youtube.com/watch?v=URffVITZnAg',
       },
       {
         type: 'paragraph',
@@ -56,7 +57,7 @@ const articles = [
         type: 'paragraph',
         text: 'The double standard that women face is in the kind of judgment they receive. The amount, while still important, does not explain the full story. Men are judged as athletes and women as bodies.',
       },
-      { type: 'chart' },
+      { type: 'chart', sourceUrl: projectDataUrl },
     ],
   },
   {
@@ -75,6 +76,8 @@ const articles = [
         type: 'image',
         src: womenWrestling,
         alt: 'NXT promotional image for a 10-woman tag team match in Philadelphia.',
+        sourceUrl:
+          'https://www.sportskeeda.com/live/wwe-nxt-results-live-recap-and-grades-a-massive-debut-fallout-from-halloween-havoc-a-wwe-legend-returns-to-the-screen-and-more',
       },
       {
         type: 'paragraph',
@@ -98,6 +101,8 @@ const articles = [
         type: 'image',
         src: womenWrestling2,
         alt: 'Two women wrestle by the ropes in a WWE ring with a referee nearby.',
+        sourceUrl:
+          'https://www.diva-dirt.com/nxt-womens-division-shines-at-takeover-vengeance-day/#google_vignette',
       },
       {
         type: 'paragraph',

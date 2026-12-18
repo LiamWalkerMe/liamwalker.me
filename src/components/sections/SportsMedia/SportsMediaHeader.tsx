@@ -11,6 +11,7 @@ export default function SportsMediaHeader({
         Sports and Media
       </a>
       <nav aria-label="Sports and Media" className={styles.navigation}>
+        <a href="/">Home</a>
         <a href={basePath + '#authors'}>Authors</a>
         <a href={basePath + '#data'}>Data</a>
       </nav>

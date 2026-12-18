@@ -20,7 +20,7 @@ Format of social/contact links:
 Placement props:
 - brand, homeHref: portfolio name and home link
 - brandColor: portfolio name color
-- archivedPages: entries with an id, label, and optional href
+- archivedPages: entries with an id, label, and optional href and target
 - socials: social links
 
 */
@@ -34,7 +34,24 @@ export type ArchivedPage = {
   id: string;
   label: string;
   href?: string;
+  target?: ComponentPropsWithoutRef<'a'>['target'];
 };
+
+// Archive arrow
+const newTabArrow = (
+  <svg
+    className={styles.archiveArrow}
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m4 12 8-8M6 4h6v6" />
+  </svg>
+);
 
 // Footer props
 export type FooterProps = ComponentPropsWithoutRef<'footer'> & {
@@ -85,17 +102,34 @@ export default function Footer({
                 role="list"
                 aria-label="Archived pages"
               >
-                {archivedPages.map(({ id, label, href }) => (
-                  <li key={id}>
-                    {href ? (
-                      <a className={styles.archiveEntry} href={href}>
-                        {label}
-                      </a>
-                    ) : (
-                      <span className={styles.archiveEntry}>{label}</span>
-                    )}
-                  </li>
-                ))}
+                {archivedPages.map(({ id, label, href, target }) => {
+                  const opensInNewTab = target === '_blank';
+
+                  return (
+                    <li key={id}>
+                      {href ? (
+                        <a
+                          className={styles.archiveEntry}
+                          href={href}
+                          target={target}
+                          rel={
+                            opensInNewTab ? 'noopener noreferrer' : undefined
+                          }
+                          aria-label={
+                            opensInNewTab
+                              ? `${label} (opens in a new tab)`
+                              : undefined
+                          }
+                        >
+                          {label}
+                          {opensInNewTab && newTabArrow}
+                        </a>
+                      ) : (
+                        <span className={styles.archiveEntry}>{label}</span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </DropDown>
           )}

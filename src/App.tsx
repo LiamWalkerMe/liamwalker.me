@@ -64,7 +64,12 @@ const headerLinks: HeaderNavItem[] = [
 
 // Archived pages
 const archivedPages: ArchivedPage[] = [
-  { id: 'zora2024', label: 'Zora Campaign', href: '/zora2024' },
+  {
+    id: 'zora2024',
+    label: 'Zora Campaign',
+    href: '/zora2024',
+    target: '_blank',
+  },
 ];
 
 // Social buttons

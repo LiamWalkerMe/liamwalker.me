@@ -82,8 +82,17 @@
 }
 
 a.archiveEntry {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   color: inherit;
   text-decoration: none;
+}
+
+.archiveArrow {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 a.archiveEntry:hover {

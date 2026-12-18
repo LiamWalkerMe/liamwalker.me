@@ -50,7 +50,7 @@ export const sportsAuthors: readonly SportsAuthor[] = [
     id: 'ella-economos',
     name: 'Ella Economos',
     role: 'Staff writer',
-    bio: 'Placeholder',
+    bio: 'Ella Economos is a 4th year Liberal Studies Student at Cal Poly. She is interested in Finance, and also how gender in sports and society can shape the way that female athletes are represented. ',
     image: ellaPortrait,
     posts: [
       {

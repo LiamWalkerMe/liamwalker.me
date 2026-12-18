@@ -1,3 +1,4 @@
+import Button from '../../elements/Button';
 import Image from '../../elements/Image';
 import Section from '../../Section';
 import SportsLikesChart from './SportsLikesChart';
@@ -9,8 +10,8 @@ import styles from './SportsArticle.module.css';
 type ArticleBlock =
   | { type: 'paragraph'; text: string }
   | { type: 'quote'; text: string }
-  | { type: 'image'; src: string; alt: string }
-  | { type: 'chart' };
+  | { type: 'image'; src: string; alt: string; sourceUrl?: string }
+  | { type: 'chart'; sourceUrl?: string };
 
 export type SportsArticleContent = {
   postId: string;
@@ -29,6 +30,19 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 });
 
+function SourceLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a
+      className={styles.sourceLink}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {children}
+    </a>
+  );
+}
+
 function ArticleBlockView({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case 'paragraph':
@@ -39,10 +53,22 @@ function ArticleBlockView({ block }: { block: ArticleBlock }) {
       return (
         <figure className={styles.photo}>
           <Image src={block.src} alt={block.alt} fullscreenOnClick />
+          {block.sourceUrl && (
+            <figcaption>
+              <SourceLink href={block.sourceUrl}>Image source</SourceLink>
+            </figcaption>
+          )}
         </figure>
       );
     case 'chart':
-      return <SportsLikesChart />;
+      return (
+        <div className={styles.chartBlock}>
+          <SportsLikesChart />
+          {block.sourceUrl && (
+            <SourceLink href={block.sourceUrl}>Link to data</SourceLink>
+          )}
+        </div>
+      );
   }
 }
 
@@ -51,6 +77,8 @@ export default function SportsArticle({
   post,
   article,
 }: SportsArticleProps) {
+  const postsHref = '/sports-media#' + post.id;
+
   return (
     <div className={pageStyles.page}>
       <SportsMediaHeader basePath="/sports-media" />
@@ -60,6 +88,28 @@ export default function SportsArticle({
         aria-labelledby="article-title"
       >
         <article>
+          <Button
+            className={styles.backButton}
+            href={postsHref}
+            variant="outlined"
+            buttonColor="var(--sports-ink)"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M13 8H3m4-4L3 8l4 4" />
+            </svg>
+            Back to Recent Posts
+          </Button>
+
           <header className={styles.intro}>
             <p className={styles.category}>{post.category}</p>
             <h1 id="article-title">{post.title}</h1>
@@ -94,7 +144,7 @@ export default function SportsArticle({
             ))}
           </div>
 
-          <a className={styles.backLink} href={'/sports-media#' + post.id}>
+          <a className={styles.backLink} href={postsHref}>
             Back to Recent Posts
           </a>
         </article>
