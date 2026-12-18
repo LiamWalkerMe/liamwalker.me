@@ -143,7 +143,15 @@ export default function List({
       {items.length > 0 && (
         <ListTag className={styles.items} role="list">
           {items.map((item, index) => {
-            const { id, title: itemTitle, description, color, icon, href, target } = item;
+            const {
+              id,
+              title: itemTitle,
+              description,
+              color,
+              icon,
+              href,
+              target,
+            } = item;
             const rowHref = linkMode === 'row' ? href : undefined;
             const Row = rowHref ? 'a' : 'div';
             const rel = target === '_blank' ? 'noopener noreferrer' : undefined;

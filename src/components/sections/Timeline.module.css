@@ -1,7 +1,9 @@
 /* Section theme */
 .section {
   --section-max-width: 56rem;
-  --timeline-padding: calc(clamp(1.75rem, 5svh, 3.5rem) * var(--layout-scale, 1));
+  --timeline-padding: calc(
+    clamp(1.75rem, 5svh, 3.5rem) * var(--layout-scale, 1)
+  );
   --section-padding-y: var(--timeline-padding);
   color: var(--timeline-color, #002142);
   background: linear-gradient(

@@ -190,7 +190,7 @@ export default function ThisWebsite() {
 
         <ScrollyTelling
           title="DEVELOPMENT PROCESS"
-          fontColor='#3D30A1'
+          fontColor="#3D30A1"
           id="development-process"
           steps={storySteps}
           background="radial-gradient(circle, #CBF5FF 0%, #91EAFF 100%)"
@@ -200,7 +200,7 @@ export default function ThisWebsite() {
         <Timeline
           title="VERSION HISTORY"
           id="version-history"
-          fontColor='#1F2B74'
+          fontColor="#1F2B74"
           items={timelineItems}
           titleShadow={true}
         />

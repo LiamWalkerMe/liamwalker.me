@@ -1,8 +1,9 @@
 /* Section theme */
 .section {
   --section-max-width: 59.125rem;
-  --section-padding-y:
-    calc(clamp(3rem, 6.9vw, 6.25rem) * var(--layout-scale, 1))
+  --section-padding-y: calc(
+      clamp(3rem, 6.9vw, 6.25rem) * var(--layout-scale, 1)
+    )
     calc(clamp(3rem, 8.65vw, 7.8125rem) * var(--layout-scale, 1));
   color: var(--viewer-color, #002142);
   background: #cbe4fb;
@@ -78,7 +79,9 @@
   border-radius: calc(var(--thumbnail-radius) + var(--thumbnail-inset) + 1px);
   background: rgb(255 255 255 / 40%);
   cursor: pointer;
-  transition: background-color 200ms ease-out, border-color 200ms ease-out;
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out;
 }
 
 .thumbnail img {

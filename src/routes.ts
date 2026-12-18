@@ -18,20 +18,32 @@ type PageRoute = {
 };
 
 const homeRoute: PageRoute = { title: 'Liam Walker | Digital Portfolio' };
-const notFoundRoute: PageRoute = { Page: NotFound, title: 'Page not found | Liam Walker' };
+const notFoundRoute: PageRoute = {
+  Page: NotFound,
+  title: 'Page not found | Liam Walker',
+};
 export const notFoundPath = '/404.html';
 
 // Page routes
 const routes = new Map<string, PageRoute>([
   ['/', homeRoute],
-  ['/CalPoly', { Page: CalPoly, title: 'Cal Poly San Luis Obispo | Liam Walker' }],
+  [
+    '/CalPoly',
+    { Page: CalPoly, title: 'Cal Poly San Luis Obispo | Liam Walker' },
+  ],
   ['/credentials', { Page: Credentials, title: 'Credentials | Liam Walker' }],
   ['/miracosta', { Page: MiraCosta, title: 'MiraCosta College | Liam Walker' }],
   ['/photography', { Page: Photography, title: 'Photography | Liam Walker' }],
   [socialLinks.socials, { Page: Socials, title: 'Socials | Liam Walker' }],
-  ['/sports-media', { Page: SportsMedia, title: 'Sports & Media | Liam Walker' }],
+  [
+    '/sports-media',
+    { Page: SportsMedia, title: 'Sports & Media | Liam Walker' },
+  ],
   ...sportsArticleRoutes,
-  ['/stovesolutions', { Page: StoveSolutions, title: 'Stove Solutions | Liam Walker' }],
+  [
+    '/stovesolutions',
+    { Page: StoveSolutions, title: 'Stove Solutions | Liam Walker' },
+  ],
   ['/thiswebsite', { Page: ThisWebsite, title: 'This Website | Liam Walker' }],
   ['/zora2024', { Page: ZoraCampaign, title: 'Zora Campaign | Liam Walker' }],
 ]);
@@ -39,7 +51,11 @@ const routes = new Map<string, PageRoute>([
 // Route aliases
 const aliases = new Map([['/website', '/thiswebsite']]);
 
-export const prerenderPaths = [...routes.keys(), ...aliases.keys(), notFoundPath];
+export const prerenderPaths = [
+  ...routes.keys(),
+  ...aliases.keys(),
+  notFoundPath,
+];
 
 export function normalizePathname(pathname: string) {
   return pathname.replace(/\/+$/, '') || '/';

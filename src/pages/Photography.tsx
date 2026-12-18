@@ -151,7 +151,6 @@ export default function Photography() {
           folder={taheoPhotos}
           background={collectionBackground}
         />
-
       </div>
     </>
   );

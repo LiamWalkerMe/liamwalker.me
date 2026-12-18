@@ -75,7 +75,7 @@ const storySteps: ScrollyTellingStep[] = [
     image: imageComputerScience,
     alt: 'Picture of a Computer Science Associates Diploma',
     title: 'Computer Science',
-    thumbnailSrc : imageDiplomaSeal,
+    thumbnailSrc: imageDiplomaSeal,
     highlightedTitle: 'Computer Science',
   },
   {

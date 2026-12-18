@@ -14,7 +14,8 @@ const pathname = window.location.pathname;
 const prerenderedPath = rootElement.dataset.prerenderedPath;
 const canHydrate =
   prerenderedPath !== undefined &&
-  getRoute(prerenderedPath).canonicalPath === getRoute(pathname).canonicalPath &&
+  getRoute(prerenderedPath).canonicalPath ===
+    getRoute(pathname).canonicalPath &&
   rootElement.hasChildNodes();
 
 const app = (

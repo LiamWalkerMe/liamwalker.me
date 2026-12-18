@@ -1,8 +1,9 @@
 /* Section theme */
 .section {
   --section-max-width: 61.5625rem;
-  --section-padding-y:
-    calc(clamp(4rem, 13.8vw, 12.5rem) * var(--layout-scale, 1))
+  --section-padding-y: calc(
+      clamp(4rem, 13.8vw, 12.5rem) * var(--layout-scale, 1)
+    )
     calc(clamp(4rem, 10.4vw, 9.375rem) * var(--layout-scale, 1));
   color: var(--photo-color, #ffffff);
   background: #002142;
