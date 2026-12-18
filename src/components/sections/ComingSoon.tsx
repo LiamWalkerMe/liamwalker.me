@@ -37,7 +37,7 @@ type ComingSoonStyle = CSSProperties & {
 
 // Section component
 export default function ComingSoon({
-  title = 'COMING SOON',
+  title = 'MORE COMING SOON',
   message,
   titleFont,
   fontColor,

@@ -122,6 +122,7 @@ export default function ScrollyTelling({
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  const visibleTitleId = inFlow ? `${titleId}-flow` : titleId;
   const scenesId = useId();
   const stepCount = steps.length;
   const currentIndex = Math.min(activeIndex, stepCount - 1);
@@ -197,7 +198,8 @@ export default function ScrollyTelling({
 
   return (
     <Section
-      aria-labelledby={title ? titleId : undefined}
+      aria-labelledby={title ? visibleTitleId : undefined}
+      reveal="title"
       {...sectionProps}
       className={sectionClasses}
       contentClassName={contentClasses}
@@ -280,7 +282,7 @@ export default function ScrollyTelling({
           {inFlow && (
             <div className={styles.flow}>
               {title && (
-                <h2 className={styles.title} id={titleId}>
+                <h2 className={styles.title} id={visibleTitleId}>
                   {title}
                 </h2>
               )}

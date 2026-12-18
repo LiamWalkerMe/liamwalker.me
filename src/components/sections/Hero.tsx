@@ -9,7 +9,7 @@ Attributes:
 - fixed height (This Website)
 - title text
 - eyebrow/subtitle optional
-- image/video optional
+- stacked images or logo video optional
 - image alt text separate from visible captions
 - mobile content order
 - mobile height behavior when text wraps
@@ -23,6 +23,9 @@ Format of button array:
 
 Placement props:
 - title, eyebrow, description: page content
+- descriptionBold: bold subtitle text
+- media: two stacked images or one autoplay video
+- hideTitle: keep the title accessible when media is the heading
 - actions: links rendered with the shared Button element
 - titleFont, fontColor: typography overrides
 - titleSize: default or large heading
@@ -44,11 +47,30 @@ export type HeroAction = Omit<ButtonLinkProps, 'children'> & {
   icon?: ReactNode;
 };
 
+// Hero media
+type HeroImage = {
+  src: string;
+  alt: string;
+};
+
+type HeroMedia =
+  | { type: 'images'; images: readonly [HeroImage, HeroImage] }
+  | {
+      type: 'video';
+      src: string;
+      poster?: string;
+      width?: number;
+      height?: number;
+    };
+
 // Hero props
 export type HeroProps = Omit<SectionProps, 'children' | 'title'> & {
   title: string;
   eyebrow?: ReactNode;
   description?: ReactNode;
+  descriptionBold?: boolean;
+  media?: HeroMedia;
+  hideTitle?: boolean;
   actions?: HeroAction[];
   titleFont?: CSSProperties['fontFamily'];
   titleSize?: 'default' | 'large';
@@ -71,6 +93,9 @@ export default function Hero({
   title,
   eyebrow,
   description,
+  descriptionBold = false,
+  media,
+  hideTitle = false,
   actions = [],
   background,
   titleFont,
@@ -103,10 +128,20 @@ export default function Hero({
   const contentClasses = [styles.content, contentClassName]
     .filter(Boolean)
     .join(' ');
+  const titleClasses = hideTitle
+    ? styles.visuallyHidden
+    : [
+        styles.title,
+        titleSize === 'large' && styles.largeTitle,
+        titleGradient !== false && styles.gradient,
+      ]
+        .filter(Boolean)
+        .join(' ');
 
   return (
     <Section
       aria-labelledby={titleId}
+      reveal={hideTitle ? 'content' : 'title'}
       {...sectionProps}
       background={background}
       className={sectionClasses}
@@ -117,21 +152,52 @@ export default function Hero({
       {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
 
       {/* Page title */}
-      <h1
-        id={titleId}
-        className={[
-          styles.title,
-          titleSize === 'large' && styles.largeTitle,
-          titleGradient !== false && styles.gradient,
-        ]
-          .filter(Boolean)
-          .join(' ')}
-      >
+      <h1 id={titleId} className={titleClasses}>
         {title}
       </h1>
 
+      {/* Hero media */}
+      {media?.type === 'images' && (
+        <div className={styles.media}>
+          {media.images.map((image, index) => (
+            <img key={index} src={image.src} alt={image.alt} />
+          ))}
+        </div>
+      )}
+      {media?.type === 'video' && (
+        <div className={styles.media}>
+          <video
+            className={media.poster ? styles.videoWithPoster : undefined}
+            src={media.src}
+            poster={media.poster}
+            width={media.width}
+            height={media.height}
+            autoPlay
+            muted
+            playsInline
+            aria-hidden="true"
+          />
+          {media.poster && (
+            <img
+              className={styles.videoPoster}
+              src={media.poster}
+              width={media.width}
+              height={media.height}
+              alt=""
+            />
+          )}
+        </div>
+      )}
+
       {/* Optional description */}
-      {description && <div className={styles.description}>{description}</div>}
+      {description && (
+        <div
+          className={styles.description}
+          data-bold={descriptionBold || undefined}
+        >
+          {description}
+        </div>
+      )}
 
       {/* Hero actions */}
       {actions.length > 0 && (

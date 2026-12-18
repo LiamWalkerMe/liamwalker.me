@@ -87,12 +87,14 @@
 }
 
 .figure {
+  --story-card-inset: clamp(0.875rem, 1.65vw, 1.5rem);
+  --image-radius: clamp(0.625rem, 1.25vw, 1.125rem);
   place-self: center;
   width: fit-content;
   max-width: 100%;
   margin: 0;
-  padding: clamp(0.875rem, 1.65vw, 1.5rem);
-  border-radius: clamp(1rem, 2.07vw, 1.875rem);
+  padding: var(--story-card-inset);
+  border-radius: calc(var(--image-radius) + var(--story-card-inset));
   background: rgb(255 255 255 / 38%);
 }
 

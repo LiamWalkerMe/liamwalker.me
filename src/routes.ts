@@ -5,6 +5,8 @@ import MiraCosta from './pages/MiraCosta';
 import NotFound from './pages/NotFound';
 import Photography from './pages/Photography';
 import Socials from './pages/Socials';
+import SportsMedia from './pages/SportsMedia';
+import { sportsArticleRoutes } from './components/sections/SportsMedia/sportsArticles';
 import StoveSolutions from './pages/StoveSolutions';
 import ThisWebsite from './pages/ThisWebsite';
 import ZoraCampaign from './pages/ZoraCampaign';
@@ -27,6 +29,8 @@ const routes = new Map<string, PageRoute>([
   ['/miracosta', { Page: MiraCosta, title: 'MiraCosta College | Liam Walker' }],
   ['/photography', { Page: Photography, title: 'Photography | Liam Walker' }],
   [socialLinks.socials, { Page: Socials, title: 'Socials | Liam Walker' }],
+  ['/sports-media', { Page: SportsMedia, title: 'Sports & Media | Liam Walker' }],
+  ...sportsArticleRoutes,
   ['/stovesolutions', { Page: StoveSolutions, title: 'Stove Solutions | Liam Walker' }],
   ['/thiswebsite', { Page: ThisWebsite, title: 'This Website | Liam Walker' }],
   ['/zora2024', { Page: ZoraCampaign, title: 'Zora Campaign | Liam Walker' }],

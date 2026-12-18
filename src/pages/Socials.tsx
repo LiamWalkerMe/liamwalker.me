@@ -51,15 +51,13 @@ const listItems: ListItem[] = [
 
 export default function Socials() {
   return (
-    <>
-      <List
-        id="list-preview"
-        items={listItems}
-        numbered={false}
-        linkMode="row"
-        showArrow
-      />
-      
-    </>
+    <List
+      id="list-preview"
+      title="Socials"
+      items={listItems}
+      numbered={false}
+      linkMode="row"
+      showArrow
+    />
   );
 }

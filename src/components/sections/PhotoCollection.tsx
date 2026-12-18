@@ -133,6 +133,7 @@ export default function PhotoCollection({
   return (
     <Section
       aria-labelledby={title ? titleId : undefined}
+      reveal="title"
       {...sectionProps}
       className={sectionClasses}
       contentClassName={contentClasses}

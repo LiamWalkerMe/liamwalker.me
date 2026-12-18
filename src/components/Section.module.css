@@ -48,3 +48,33 @@
 .fullWidth {
   max-width: none;
 }
+
+/* Section entrance */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .awaitingReveal:not(:focus-within) {
+    opacity: 0;
+  }
+
+  .reveal,
+  .scrollReveal {
+    animation: section-enter var(--section-enter-duration, 380ms)
+      cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+
+  .scrollReveal {
+    --section-enter-duration: 460ms;
+    --section-enter-opacity: 0;
+  }
+
+  @keyframes section-enter {
+    from {
+      opacity: var(--section-enter-opacity, 0.65);
+      translate: 0 10px;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}

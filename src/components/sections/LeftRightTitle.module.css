@@ -22,7 +22,8 @@
   --image-shadow: none;
   --image-position: var(--banner-position, center);
   position: absolute;
-  inset: 0 0 -0.25rem;
+  inset: 0;
+  pointer-events: none;
 }
 
 /* Image tint */

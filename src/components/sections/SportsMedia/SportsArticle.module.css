@@ -1,0 +1,106 @@
+/* Article layout */
+.section {
+  --section-max-width: 49rem;
+  --section-padding-y: clamp(2.75rem, 7vw, 6.25rem);
+  color: var(--sports-ink);
+}
+
+.intro {
+  text-align: center;
+}
+
+.category {
+  margin: 0 0 0.5rem;
+  color: #204ac7;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.description {
+  margin: 0.75rem auto 0;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  line-height: 1.45;
+}
+
+/* Article byline */
+.byline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 4.5vw, 3.25rem);
+  padding: 1rem 0;
+  border-top: 1px solid #d8dce4;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.portrait {
+  width: clamp(2.75rem, 7vw, 4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.published {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.detail {
+  color: #535a65;
+  font-size: 0.875rem;
+}
+
+/* Article copy */
+.body {
+  font:
+    clamp(1.0625rem, 1.65vw, 1.2rem) / 1.75 Georgia,
+    'Times New Roman',
+    serif;
+}
+
+.body p {
+  margin: 0 0 1.15em;
+}
+
+.body blockquote {
+  margin: 0.75rem 0 1rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid #bdcce5;
+  font-weight: 700;
+}
+
+.photo {
+  --image-radius: 0;
+  --image-shadow: none;
+  margin: 1.25rem 0;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  color: #204ac7;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 26rem) {
+  .published {
+    margin-inline-start: 0;
+    text-align: start;
+  }
+}

@@ -46,9 +46,9 @@ const pageStyle = {
 
 const storySteps: ScrollyTellingStep[] = [
   {
-    id: 'computerscience',
+    id: 'figma',
     image: imageFigmaApp,
-    alt: 'Picture of a Computer Science Associates Diploma',
+    alt: 'Portfolio site designs in Figma',
     title: 'FIGMA',
     thumbnailSrc: imageFigmaIcon,
     description:
@@ -56,19 +56,19 @@ const storySteps: ScrollyTellingStep[] = [
     highlightedTitle: 'FIGMA',
   },
   {
-    id: 'mathematics',
+    id: 'vs-code',
     image: imageVSCode,
-    alt: 'Picture of a Mathematics Diploma',
+    alt: 'Portfolio source code in Visual Studio Code',
     title: 'VS CODE',
     thumbnailSrc: imageCodeIcon,
     description:
-      'Once the design is finished it gets built in VS Code using React. ',
+      'Once the design is finished it gets built in VS Code using React.',
     highlightedTitle: 'VS CODE',
   },
   {
-    id: 'liberalarts',
+    id: 'github',
     image: imageGitHub,
-    alt: 'Picture of a Liberal Arts Associates Diploma',
+    alt: 'Portfolio repository on GitHub',
     title: 'GITHUB',
     thumbnailSrc: imageGitHubIcon,
     description:
@@ -76,9 +76,9 @@ const storySteps: ScrollyTellingStep[] = [
     highlightedTitle: 'GITHUB',
   },
   {
-    id: 'liberalarts',
+    id: 'final-site',
     image: imageFrontPage,
-    alt: 'Picture of a Liberal Arts Associates Diploma',
+    alt: 'Homepage of the completed portfolio site',
     title: 'FINAL SITE',
     thumbnailSrc: imageChromeIcon,
     description: 'The final site is then up for viewing!',
@@ -90,7 +90,7 @@ const timelineItems: TimelineItem[] = [
   {
     id: 'first',
     image: imageLocalApp,
-    alt: 'Placeholder landscape with mountains and a sun',
+    alt: 'Local WordPress development app',
     title: 'WORDPRESS',
     description:
       'When I first wanted to get started with web design I was attracted to Wordpress for its friendly user interface. The website was hosted on an old Network Solutions instance that my mother used for her custom domain. The site was extremely slow and made changes difficult to implement and a bad user experience.',
@@ -98,15 +98,15 @@ const timelineItems: TimelineItem[] = [
   {
     id: 'second',
     image: imageAWS,
-    alt: 'Welding for the Stove Solutions project',
-    title: 'AWS EC2 INSTANCE ',
+    alt: 'AWS console for the EC2-hosted website',
+    title: 'AWS EC2 INSTANCE',
     description:
       'Switching to a dedicated Amazon EC2 instance made the site noticeably faster and taught me how to use a prominent industry tool. However the EC2 instance ended up costing around $20 a month. For a side project I didn’t want to sink that much money into so I looked for ways to cut costs.',
   },
   {
     id: 'third',
     image: imageOldGithub,
-    alt: 'Stove Solutions prototype during testing',
+    alt: 'GitHub page for an earlier version of the site',
     title: 'LOCAL WORDPRESS',
     description:
       'I landed on running a local Wordpress instance on my computer and having a plugin export the sites as static HTML. GitHub allows users to run sites for free so this cut the bill down to $0! While Wordpress was a great starter site tool I wanted to expand the abilities of my website. I started the search for a better alternative.',
@@ -114,7 +114,7 @@ const timelineItems: TimelineItem[] = [
   {
     id: 'fourth',
     image: imageFrontPage,
-    alt: 'Stove Solutions prototype during testing',
+    alt: 'Homepage of the completed portfolio site',
     title: 'FIGMA → REACT → GITHUB PAGES',
     description:
       'The current version of the site is built on React, which was introduced to at my internship at Epik AI. It handles more complex layouts and animations than anything the previous setups could manage. Using widely accepted industry tools and frameworks helped me build understanding for tools that employers are looking for.',

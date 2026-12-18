@@ -110,6 +110,7 @@ export default function YoutubeEmbed({
 }: YoutubeEmbedProps) {
   // Player settings
   const titleId = useId();
+  const playerTitle = videoTitle || title || 'YouTube video';
   const videoId = getVideoId(videoUrl);
   const start = Number.isFinite(startTime)
     ? Math.max(0, Math.floor(startTime))
@@ -146,16 +147,19 @@ export default function YoutubeEmbed({
 
   return (
     <Section
-      aria-labelledby={titleId}
+      aria-labelledby={title ? titleId : undefined}
+      aria-label={title ? undefined : playerTitle}
       {...sectionProps}
       className={sectionClasses}
       contentClassName={contentClasses}
       style={sectionStyle}
     >
       {/* Section title */}
-      <h2 id={titleId} className={styles.title}>
-        {title}
-      </h2>
+      {title && (
+        <h2 id={titleId} className={styles.title}>
+          {title}
+        </h2>
+      )}
 
       {/* Video frame */}
       <figure className={styles.figure}>
@@ -164,7 +168,7 @@ export default function YoutubeEmbed({
             <iframe
               className={styles.player}
               src={embedUrl}
-              title={videoTitle || title || 'YouTube video'}
+              title={playerTitle}
               width="900"
               height="600"
               loading={autoplay ? 'eager' : 'lazy'}

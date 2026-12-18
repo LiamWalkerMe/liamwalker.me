@@ -1,4 +1,6 @@
 import Hero from '../components/sections/Hero';
+import bannerVideo from '../public/assets/images/StoveSolutions/banner.mp4';
+import bannerPoster from '../public/assets/images/StoveSolutions/banner-poster.jpg';
 
 import LeftRightTitle from '../components/sections/LeftRightTitle';
 import imageKaylaLily from '../public/assets/images/StoveSolutions/Intro/KaylaLilly.jpeg';
@@ -50,7 +52,7 @@ const listItems: ListItem[] = [
   {
     id: 'design-spec-5',
     title: 'Added to Stoves From Production Stage',
-    description: '@LIAMWALKERME',
+    description: '',
   },
   {
     id: 'design-spec-6',
@@ -68,39 +70,39 @@ const listItems: ListItem[] = [
 
 const carouselSlides: CarouselSlide[] = [
   {
-    id: 'placeholder',
+    id: 'proof-of-concept',
     image: imageProofOfConcept,
-    alt: 'Placeholder landscape with mountains and a sun',
+    alt: 'Stove Solutions proof of concept',
     title: 'Proof of Concept',
     description:
       'We started with a gas-flow idea, then simplified the design after mentor feedback. That shift led us to focus on heat detection instead.',
   },
   {
-    id: 'welding',
+    id: 'our-stove',
     image: imageStove,
-    alt: 'Welding for the Stove Solutions project',
+    alt: 'Stove used in the Stove Solutions prototype',
     title: 'Our Stove',
     description:
       'After a lot of calls and recycling-yard visits, we found a free stove through Appliance Recycler. It became the base for our full prototype.',
   },
   {
-    id: 'testing',
+    id: 'modifications',
     image: imageModifications,
-    alt: 'Stove Solutions prototype during testing',
+    alt: 'Modifications to the Stove Solutions prototype',
     title: 'Modifications',
     description:
       'We reworked the stove to improve the look, make it easier to move, and better understand how the internals fit together.',
   },
   {
-    id: 'placeholder',
+    id: 'gears',
     image: imageGearRatio,
-    alt: 'Placeholder landscape with mountains and a sun',
+    alt: 'Gears for the Stove Solutions motor and burner valve',
     title: 'Gears',
     description:
       'We designed custom gears for the motor and burner valve. After testing, we flipped the gear sizes to get better torque with less strain on the motor.',
   },
   {
-    id: 'welding',
+    id: 'l-bracket',
     image: imageWelding,
     alt: 'Welding for the Stove Solutions project',
     title: 'L - Bracket',
@@ -108,25 +110,25 @@ const carouselSlides: CarouselSlide[] = [
       'Our first 3D-printed mount shifted too much, so we replaced it with a welded L-bracket. That gave the motor a sturdier, more reliable mount.',
   },
   {
-    id: 'testing',
+    id: 'thermocouple',
     image: imageTempuratureSensor,
-    alt: 'Stove Solutions prototype during testing',
+    alt: 'Thermocouple for the Stove Solutions prototype',
     title: 'Thermocouple',
     description:
       'We mounted a thermocouple near the gas nozzle so the system could sense heat quickly without exceeding its temperature limit.',
   },
   {
-    id: 'testing',
+    id: 'electronics',
     image: imageWiring,
-    alt: 'Stove Solutions prototype during testing',
+    alt: 'Wiring for the Stove Solutions prototype',
     title: 'Electronics',
     description:
       'We connected the Arduino, motor controller, power supply, Bluetooth module, and LED into one working system ready for testing.',
   },
   {
-    id: 'testing',
+    id: 'logic',
     image: imageFlowchart,
-    alt: 'Stove Solutions prototype during testing',
+    alt: 'Flowchart of the Stove Solutions shutoff logic',
     title: 'Logic',
     description:
       'When the knob turns, the Arduino checks how much the temperature changes over 10 seconds. If the burner is not heating up, the system shuts the stove off.',
@@ -146,39 +148,45 @@ export default function StoveSolutions() {
     <>
       <Hero
         id="home"
-        title=""
+        title="Stove Solutions"
+        hideTitle
         background="#FFFFFF"
+        media={{
+          type: 'video',
+          src: bannerVideo,
+          poster: bannerPoster,
+          width: 3840,
+          height: 446,
+        }}
         description="BY: MOLLY GLASS, KAYLA O'NEAL, LILLY SWEANEY, AND LIAM WALKER."
+        descriptionBold
       />
 
       <LeftRightTitle
-        id="left-right-title-preview"
+        id="engineering"
         title="Engineering"
-        description="A collection of my photography work, showcasing various landscapes and moments captured during my travels."
+        description="This project helped us learn how to use the engineering design process to create a project."
         align="left"
         backgroundImage={imageMolly}
         tintColor="#0F8277"
-        backgroundAlt="A picture of Molly"
         tintPercent={80}
       />
       <LeftRightTitle
-        id="left-right-title-preview"
+        id="electronics-liam"
         title="Electronics"
-        description="A collection of my photography work, showcasing various landscapes and moments captured during my travels."
+        description="Our project required the use of electronic components, which can be hard to work with. We learned how to combine an Arduino, motor controller, motor, ac/dc converter, and a bluetooth module to create our product."
         align="right"
         backgroundImage={imageLiam}
         tintColor="#0F8277"
-        backgroundAlt="A picture of Liam"
         tintPercent={80}
       />
       <LeftRightTitle
-        id="left-right-title-preview"
+        id="electronics-kayla-lilly"
         title="Electronics"
-        description="A collection of my photography work, showcasing various landscapes and moments captured during my travels."
+        description="The design of our product had to work with existing stove designs, we did many measurements and tests to ensure that our product could fit into 5 other stoves."
         align="left"
         backgroundImage={imageKaylaLily}
         tintColor="#0F8277"
-        backgroundAlt="A picture of Kayla and Lilly"
         tintPercent={80}
       />
       <List
@@ -192,7 +200,7 @@ export default function StoveSolutions() {
 
       <Carousel
         title="From Concept to Reality"
-        id=""
+        id="from-concept-to-reality"
         slides={carouselSlides}
         background="radial-gradient(circle, rgba(15, 130, 119, 0.29) 0%, rgba(15, 130, 119, 1) 100%)"
       />
@@ -210,7 +218,7 @@ export default function StoveSolutions() {
         id="single-image-preview"
         src={imageMentor}
         background="#0F8277"
-        alt="Placeholder landscape with mountains and a sun"
+        alt="Thank-you graphic for the Stove Solutions mentor"
       />
     </>
   );

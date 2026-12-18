@@ -157,6 +157,14 @@ body {
   gap: var(--section-gap);
 }
 
+#root {
+  min-height: 100dvh;
+}
+
+#root > main {
+  flex: 1;
+}
+
 /* Heading styles */
 h1,
 h2,

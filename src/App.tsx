@@ -7,12 +7,19 @@ import './styles/global.css';
 import ComingSoon from './components/sections/ComingSoon';
 import Socials from './pages/Socials';
 import ZoraCampaign from './pages/ZoraCampaign';
+import SportsMedia from './pages/SportsMedia';
+import { sportsArticleRoutes } from './components/sections/SportsMedia/sportsArticles';
 import resumeUrl from './public/assets/LiamWalkerResume.pdf';
 import { getRoute, notFoundPath } from './routes';
 import { socialLinks } from './socialLinks';
 
 // Layout exclusions
-const pagesWithoutHeaderAndFooter: readonly ComponentType[] = [ZoraCampaign, Socials];
+const pagesWithoutHeaderAndFooter: readonly ComponentType[] = [
+  ZoraCampaign,
+  Socials,
+  SportsMedia,
+  ...sportsArticleRoutes.map(([, { Page }]) => Page),
+];
 
 // Brand colors
 const brandColorsByPage = new Map([
@@ -42,6 +49,7 @@ const headerLinks: HeaderNavItem[] = [
     id: 'projects',
     label: 'Projects',
     links: [
+      { id: 'sports-media', label: 'Sports & Media', href: '/sports-media' },
       { id: 'thiswebsite', label: 'This Website', href: '/thiswebsite' },
       {
         id: 'stovesolutions',
@@ -62,10 +70,7 @@ const archivedPages: ArchivedPage[] = [
 // Social buttons
 const socialButtons = (
   <>
-    <SocialButton
-      platform="socials"
-      href={socialLinks.socials}
-    />
+    <SocialButton platform="socials" href={socialLinks.socials} />
     <SocialButton platform="github" href={socialLinks.github} target="_blank" />
     <SocialButton
       platform="linkedin"
@@ -77,7 +82,11 @@ const socialButtons = (
 
 // Hero links
 const heroActions: HeroAction[] = [
-  { id: 'degrees', label: 'View Associates Degrees', href: '/miracosta#associate-degrees' },
+  {
+    id: 'degrees',
+    label: 'View Associates Degrees',
+    href: '/miracosta#associate-degrees',
+  },
   {
     id: 'resume',
     label: 'View Resume',

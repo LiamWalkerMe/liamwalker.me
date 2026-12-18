@@ -68,12 +68,14 @@
 }
 
 .thumbnail {
+  --thumbnail-inset: clamp(0.5rem, 1vw, 0.875rem);
+  --thumbnail-radius: clamp(0.375rem, 0.7vw, 0.625rem);
   display: block;
   width: clamp(4rem, 6.9vw, 6.25rem);
   aspect-ratio: 1;
-  padding: clamp(0.5rem, 1vw, 0.875rem);
+  padding: var(--thumbnail-inset);
   border: 1px solid rgb(0 33 66 / 48%);
-  border-radius: 0.625rem;
+  border-radius: calc(var(--thumbnail-radius) + var(--thumbnail-inset) + 1px);
   background: rgb(255 255 255 / 40%);
   cursor: pointer;
   transition: background-color 200ms ease-out, border-color 200ms ease-out;
@@ -82,7 +84,7 @@
 .thumbnail img {
   width: 100%;
   aspect-ratio: 1;
-  border-radius: clamp(0.375rem, 0.7vw, 0.625rem);
+  border-radius: var(--thumbnail-radius);
   object-fit: contain;
 }
 

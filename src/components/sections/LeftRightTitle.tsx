@@ -99,6 +99,7 @@ export default function LeftRightTitle({
   return (
     <Section
       aria-labelledby={titleId}
+      reveal="title"
       {...sectionProps}
       align={align}
       className={sectionClasses}
