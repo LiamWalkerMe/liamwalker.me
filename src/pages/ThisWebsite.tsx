@@ -185,6 +185,7 @@ export default function ThisWebsite() {
           description="This site has gone through a lot of versions and its always evolving. Building it has been how I've learned most of what I know about development and design."
           actions={heroActions}
           background="conic-gradient(from 180deg at 50% 75%, #CBF5FF 0%, #614DF8 100%)"
+          minHeight="clamp(41rem, calc(28rem + 28vw), 64rem)"
           titleShadow={true}
         />
 

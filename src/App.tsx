@@ -20,6 +20,7 @@ const pagesWithoutHeaderAndFooter: readonly ComponentType[] = [
 // Brand colors
 const brandColorsByPage = new Map([
   ['/', '#002142'],
+  ['/ai-comment-solver', '#B21D2A'],
   ['/CalPoly', '#004022'],
   ['/credentials', '#0D1B2A'],
   ['/miracosta', '#1A3D6D'],
@@ -46,6 +47,11 @@ const headerLinks: HeaderNavItem[] = [
     label: 'Projects',
     links: [
       { id: 'thiswebsite', label: 'This Website', href: '/thiswebsite' },
+      {
+        id: 'ai-comment-solver',
+        label: 'AI Comment Solver',
+        href: '/ai-comment-solver',
+      },
       {
         id: 'stovesolutions',
         label: 'Stove Solutions',

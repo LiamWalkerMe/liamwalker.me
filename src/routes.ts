@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import AICommentSolver from './pages/AICommentSolver';
 import CalPoly from './pages/CalPoly';
 import Credentials from './pages/Credentials';
 import MiraCosta from './pages/MiraCosta';
@@ -34,6 +35,10 @@ const routes = new Map<string, PageRoute>([
   ['/miracosta', { Page: MiraCosta, title: 'MiraCosta College | Liam Walker' }],
   ['/photography', { Page: Photography, title: 'Photography | Liam Walker' }],
   [socialLinks.socials, { Page: Socials, title: 'Socials | Liam Walker' }],
+  [
+    '/ai-comment-solver',
+    { Page: AICommentSolver, title: 'AI Comment Solver | Liam Walker' },
+  ],
   [
     '/stovesolutions',
     { Page: StoveSolutions, title: 'Stove Solutions | Liam Walker' },
