@@ -7,8 +7,6 @@ import './styles/global.css';
 import ComingSoon from './components/sections/ComingSoon';
 import Socials from './pages/Socials';
 import ZoraCampaign from './pages/ZoraCampaign';
-import SportsMedia from './pages/SportsMedia';
-import { sportsArticleRoutes } from './components/sections/SportsMedia/sportsArticles';
 import resumeUrl from './public/assets/LiamWalkerResume.pdf';
 import { getRoute, notFoundPath } from './routes';
 import { socialLinks } from './socialLinks';
@@ -17,8 +15,6 @@ import { socialLinks } from './socialLinks';
 const pagesWithoutHeaderAndFooter: readonly ComponentType[] = [
   ZoraCampaign,
   Socials,
-  SportsMedia,
-  ...sportsArticleRoutes.map(([, { Page }]) => Page),
 ];
 
 // Brand colors
@@ -49,7 +45,6 @@ const headerLinks: HeaderNavItem[] = [
     id: 'projects',
     label: 'Projects',
     links: [
-      { id: 'sports-media', label: 'Sports & Media', href: '/sports-media' },
       { id: 'thiswebsite', label: 'This Website', href: '/thiswebsite' },
       {
         id: 'stovesolutions',
