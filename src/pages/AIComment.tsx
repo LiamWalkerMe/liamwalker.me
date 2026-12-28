@@ -21,12 +21,12 @@ const actions: HeroAction[] = [
   },
 ];
 
-export default function AICommentSolver() {
+export default function AIComment() {
   return (
     <>
       <Hero
         id="home"
-        title="AI COMMENT SOLVER"
+        title="AI COMMENT ANALYZER"
         titleFont={titleFont}
         titleGradient={false}
         fontColor={accentColor}

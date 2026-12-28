@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import AICommentSolver from './pages/AICommentSolver';
+import AICommentSolver from './pages/AIComment';
 import CalPoly from './pages/CalPoly';
 import Credentials from './pages/Credentials';
 import MiraCosta from './pages/MiraCosta';
